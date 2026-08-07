@@ -164,3 +164,76 @@ canvas{
     color: #222;
 }
 
+@media (max-width: 768px) {
+    main section {
+        flex-direction: column;
+        padding: var(--padding-lg);
+    }
+
+    main section .left,
+    main section .right {
+        width: 100%;
+    }
+
+    main section .top {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    main section .top .btn {
+        flex: 1 1 calc(50% - var(--gutter-md));
+        min-width: 0;
+    }
+
+    main section .bottom {
+        aspect-ratio: auto;
+        min-height: 300px;
+        padding: var(--padding-lg);
+    }
+
+    canvas {
+        max-width: 100%;
+        max-height: 60vh;
+    }
+
+    main section .bottom .placeholder i {
+        font-size: 6rem;
+    }
+
+    .presets {
+        max-height: none;
+        justify-content: center;
+    }
+
+    .presets .preset-btn {
+        flex: 1 1 calc(50% - 0.5rem);
+        min-width: 0;
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    main section {
+        padding: var(--padding-md);
+        gap: var(--gutter-md);
+    }
+
+    main section .top {
+        flex-direction: column;
+    }
+
+    main section .top .btn {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .presets .preset-btn {
+        flex-basis: 100%;
+    }
+}
+
