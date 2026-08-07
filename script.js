@@ -92,6 +92,8 @@ const imgInput=document.getElementById("img-input");
 const ctx=imageCanvas.getContext("2d");
 const imagePlaceholder=document.querySelector(".placeholder");
 const resetButton=document.getElementById("reset-btn");
+const downloadButton=document.getElementById("download-btn");
+const presetsContainer=document.querySelector(".presets");
 let file=null;
 let image=null;
 
@@ -218,3 +220,267 @@ function applyFilters(){
     filtersContainer.innerHTML="";
     createFilters();
         })
+        downloadButton.addEventListener("click",()=>{
+            const link=document.createElement("a");
+            link.download="edited-image.png";
+            link.href=imageCanvas.toDataURL();
+            link.click();
+        })
+
+        const presets = {
+  original: {
+    brightness: 100,
+    saturation: 100,
+    grayscale: 0,
+    contrast: 100,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  vivid: {
+    brightness: 105,
+    saturation: 140,
+    grayscale: 0,
+    contrast: 115,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  warm: {
+    brightness: 105,
+    saturation: 115,
+    grayscale: 0,
+    contrast: 105,
+    hueRotation: 10,
+    blur: 0,
+    sepia: 20,
+    opacity: 100,
+    invert: 0,
+  },
+
+  cool: {
+    brightness: 100,
+    saturation: 110,
+    grayscale: 0,
+    contrast: 105,
+    hueRotation: 190,
+    blur: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  vintage: {
+    brightness: 105,
+    saturation: 85,
+    grayscale: 10,
+    contrast: 105,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 45,
+    opacity: 100,
+    invert: 0,
+  },
+
+  cinematic: {
+    brightness: 90,
+    saturation: 115,
+    grayscale: 5,
+    contrast: 135,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 8,
+    opacity: 100,
+    invert: 0,
+  },
+
+  dramatic: {
+    brightness: 85,
+    saturation: 110,
+    grayscale: 0,
+    contrast: 155,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 5,
+    opacity: 100,
+    invert: 0,
+  },
+
+  BlackAndWhite: {
+    brightness: 105,
+    saturation: 0,
+    grayscale: 100,
+    contrast: 115,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  faded: {
+    brightness: 110,
+    saturation: 70,
+    grayscale: 15,
+    contrast: 85,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 10,
+    opacity: 90,
+    invert: 0,
+  },
+
+  dreamy: {
+    brightness: 110,
+    saturation: 105,
+    grayscale: 0,
+    contrast: 90,
+    hueRotation: 5,
+    blur: 2,
+    sepia: 5,
+    opacity: 100,
+    invert: 0,
+  },
+
+  soft: {
+    brightness: 108,
+    saturation: 95,
+    grayscale: 5,
+    contrast: 85,
+    hueRotation: 0,
+    blur: 1,
+    sepia: 3,
+    opacity: 100,
+    invert: 0,
+  },
+
+  moody: {
+    brightness: 75,
+    saturation: 90,
+    grayscale: 10,
+    contrast: 140,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 12,
+    opacity: 100,
+    invert: 0,
+  },
+
+  noir: {
+    brightness: 85,
+    saturation: 0,
+    grayscale: 100,
+    contrast: 145,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  retro: {
+    brightness: 105,
+    saturation: 120,
+    grayscale: 5,
+    contrast: 110,
+    hueRotation: 350,
+    blur: 0,
+    sepia: 30,
+    opacity: 100,
+    invert: 0,
+  },
+
+  fadedFilm: {
+    brightness: 108,
+    saturation: 80,
+    grayscale: 8,
+    contrast: 90,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 20,
+    opacity: 95,
+    invert: 0,
+  },
+
+  highContrast: {
+    brightness: 100,
+    saturation: 105,
+    grayscale: 0,
+    contrast: 175,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  coolFilm: {
+    brightness: 95,
+    saturation: 95,
+    grayscale: 8,
+    contrast: 120,
+    hueRotation: 200,
+    blur: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 0,
+  },
+
+  sunset: {
+    brightness: 105,
+    saturation: 130,
+    grayscale: 0,
+    contrast: 110,
+    hueRotation: 15,
+    blur: 0,
+    sepia: 18,
+    opacity: 100,
+    invert: 0,
+  },
+
+  fadedPastel: {
+    brightness: 115,
+    saturation: 75,
+    grayscale: 5,
+    contrast: 80,
+    hueRotation: 5,
+    blur: 1,
+    sepia: 5,
+    opacity: 95,
+    invert: 0,
+  },
+
+  negative: {
+    brightness: 100,
+    saturation: 100,
+    grayscale: 0,
+    contrast: 100,
+    hueRotation: 0,
+    blur: 0,
+    sepia: 0,
+    opacity: 100,
+    invert: 100,
+  },
+};
+Object.keys(presets).forEach(presetName=>{
+    const presetButton=document.createElement("button");
+    presetButton.classList.add("preset-btn");
+    presetButton.innerText=presetName;
+    presetsContainer.appendChild(presetButton);
+    presetButton.addEventListener("click",()=>{
+        const presetFilters=presets[presetName];
+        Object.keys(presetFilters).forEach(filterName=>{
+            filters[filterName].value=presetFilters[filterName];
+        });
+        applyFilters();
+        filtersContainer.innerHTML="";
+        createFilters();
+        
+});
+})
